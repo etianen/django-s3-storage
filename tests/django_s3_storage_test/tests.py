@@ -154,6 +154,12 @@ class TestS3Storage(SimpleTestCase):
             response_unauthenticated = requests.get(url_unauthenticated)
             self.assertEqual(response_unauthenticated.status_code, 403)
 
+    def testUrlPreservesTrailingSlash(self):
+        for storage in (default_storage, StaticS3Storage()):
+            with self.subTest(storage=storage):
+                url = storage.url("ckeditor/ckeditor/")
+                self.assertTrue(urlsplit(url).path.endswith("/ckeditor/ckeditor/"))
+
     def testCustomUrlContentDisposition(self):
         name = "foo/bar.txt"
         with self.save_file(name=name, content="foo" * 4096):

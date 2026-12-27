@@ -499,6 +499,9 @@ class S3Storage(Storage):
         # Otherwise, generate the URL.
         params = extra_params.copy() if extra_params else {}
         params.update(self._object_params(name))
+        # Restore the directory separator removed by normpath before signing.
+        if _to_posix_path(name).endswith("/") and not params["Key"].endswith("/"):
+            params["Key"] += "/"
         url = self.s3_connection.generate_presigned_url(
             ClientMethod=client_method,
             Params=params,

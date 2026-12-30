@@ -9,7 +9,6 @@ Features
 
 - Django file storage for Amazon S3.
 - Django static file storage for Amazon S3.
-- Works in Python 3!
 
 
 Installation
@@ -17,9 +16,22 @@ Installation
 
 1. Install using ``pip install django-s3-storage``.
 2. Add ``'django_s3_storage'`` to your ``INSTALLED_APPS`` setting.
-3. Set your ``DEFAULT_FILE_STORAGE`` setting to ``"django_s3_storage.storage.S3Storage"``.
-4. Set your ``STATICFILES_STORAGE`` setting to ``"django_s3_storage.storage.StaticS3Storage"`` or ``"django_s3_storage.storage.ManifestStaticS3Storage"``.
+3. Set the ``default`` backend in your ``STORAGES`` setting to ``"django_s3_storage.storage.S3Storage"``.
+4. Set the ``staticfiles`` backend in your ``STORAGES`` setting to ``"django_s3_storage.storage.StaticS3Storage"`` or ``"django_s3_storage.storage.ManifestStaticS3Storage"``.
 5. Configure your Amazon S3 settings (see Available settings, below).
+
+For example:
+
+.. code:: python
+
+    STORAGES = {
+        "default": {
+            "BACKEND": "django_s3_storage.storage.S3Storage",
+        },
+        "staticfiles": {
+            "BACKEND": "django_s3_storage.storage.StaticS3Storage",
+        },
+    }
 
 
 Authentication settings

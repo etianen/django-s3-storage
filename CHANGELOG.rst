@@ -1,6 +1,15 @@
 django-s3-storage changelog
 ===========================
 
+0.15.1
+------
+
+- Fixed ``url()`` stripping the trailing slash from directory names (@horror894).
+- Added support for Django 5.2, 6.0 and 6.1, and Python 3.11 to 3.15 (@etianen).
+- Dropped support for Django < 5.2 and Python < 3.11 (@etianen).
+- Documentation fixes (@scottgigante, @etianen).
+- CI improvements (@etianen).
+
 0.15.0
 ------
 

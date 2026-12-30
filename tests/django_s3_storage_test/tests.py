@@ -4,6 +4,7 @@ import time
 import unittest
 from contextlib import contextmanager
 from datetime import timedelta
+from datetime import timezone as datetime_timezone
 from io import StringIO
 from urllib.parse import urlsplit, urlunsplit
 
@@ -15,7 +16,7 @@ from django.core.files.storage import default_storage
 from django.core.management import CommandError, call_command
 from django.test import SimpleTestCase
 from django.utils import timezone
-from django.utils.timezone import is_naive, make_naive, utc
+from django.utils.timezone import is_naive, make_naive
 
 from django_s3_storage.storage import S3Storage, StaticS3Storage
 
@@ -224,7 +225,7 @@ class TestS3Storage(SimpleTestCase):
             modified_time = default_storage.modified_time("foo.txt")
             # Check that the timestamps are roughly equals.
             self.assertLess(
-                abs(modified_time - make_naive(timezone.now(), utc)),
+                abs(modified_time - make_naive(timezone.now(), datetime_timezone.utc)),
                 timedelta(seconds=10),
             )
             # All other timestamps are slaved to modified time.

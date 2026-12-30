@@ -9,7 +9,6 @@ Features
 
 - Django file storage for Amazon S3.
 - Django static file storage for Amazon S3.
-- Works in Python 3!
 
 
 Installation
@@ -17,9 +16,22 @@ Installation
 
 1. Install using ``pip install django-s3-storage``.
 2. Add ``'django_s3_storage'`` to your ``INSTALLED_APPS`` setting.
-3. Set your ``DEFAULT_FILE_STORAGE`` setting to ``"django_s3_storage.storage.S3Storage"``.
-4. Set your ``STATICFILES_STORAGE`` setting to ``"django_s3_storage.storage.StaticS3Storage"`` or ``"django_s3_storage.storage.ManifestStaticS3Storage"``.
+3. Set the ``default`` backend in your ``STORAGES`` setting to ``"django_s3_storage.storage.S3Storage"``.
+4. Set the ``staticfiles`` backend in your ``STORAGES`` setting to ``"django_s3_storage.storage.StaticS3Storage"`` or ``"django_s3_storage.storage.ManifestStaticS3Storage"``.
 5. Configure your Amazon S3 settings (see Available settings, below).
+
+For example:
+
+.. code:: python
+
+    STORAGES = {
+        "default": {
+            "BACKEND": "django_s3_storage.storage.S3Storage",
+        },
+        "staticfiles": {
+            "BACKEND": "django_s3_storage.storage.StaticS3Storage",
+        },
+    }
 
 
 Authentication settings
@@ -301,10 +313,10 @@ Follow the installation instructions, replacing 'storages' in ``INSTALLED_APPS``
 Build status
 ------------
 
-This project is built on every push using the Travis-CI service.
+This project is built on every push using GitHub Actions.
 
-.. image:: https://travis-ci.org/etianen/django-s3-storage.svg?branch=master
-    :target: https://travis-ci.org/etianen/django-s3-storage
+.. image:: https://github.com/etianen/django-s3-storage/actions/workflows/python-package.yml/badge.svg?branch=master
+    :target: https://github.com/etianen/django-s3-storage/actions/workflows/python-package.yml
 
 
 Support and announcements
@@ -319,10 +331,3 @@ More information
 
 The django-s3-storage project was developed by Dave Hall. You can get the code
 from the `django-s3-storage project site <http://github.com/etianen/django-s3-storage>`_.
-
-Dave Hall is a freelance web developer, based in Cambridge, UK. You can usually
-find him on the Internet in a number of different places:
-
--  `Website <http://www.etianen.com/>`_
--  `Twitter <http://twitter.com/etianen>`_
--  `Google Profile <http://www.google.com/profiles/david.etianen>`_

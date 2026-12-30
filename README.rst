@@ -313,10 +313,10 @@ Follow the installation instructions, replacing 'storages' in ``INSTALLED_APPS``
 Build status
 ------------
 
-This project is built on every push using the Travis-CI service.
+This project is built on every push using GitHub Actions.
 
-.. image:: https://travis-ci.org/etianen/django-s3-storage.svg?branch=master
-    :target: https://travis-ci.org/etianen/django-s3-storage
+.. image:: https://github.com/etianen/django-s3-storage/actions/workflows/python-package.yml/badge.svg?branch=master
+    :target: https://github.com/etianen/django-s3-storage/actions/workflows/python-package.yml
 
 
 Support and announcements
@@ -331,10 +331,3 @@ More information
 
 The django-s3-storage project was developed by Dave Hall. You can get the code
 from the `django-s3-storage project site <http://github.com/etianen/django-s3-storage>`_.
-
-Dave Hall is a freelance web developer, based in Cambridge, UK. You can usually
-find him on the Internet in a number of different places:
-
--  `Website <http://www.etianen.com/>`_
--  `Twitter <http://twitter.com/etianen>`_
--  `Google Profile <http://www.google.com/profiles/david.etianen>`_
